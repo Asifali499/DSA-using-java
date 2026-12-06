@@ -1,0 +1,65 @@
+A vecor in java is a class in java,util that works like dyanamic array.
+It stores elementsin ordes allow duplicate and groe=ws it's size dynamically when it gets full.
+
+Why we need vector:
+
+java supports multithreading , Vector was made synchronized , so two thread can currupt the data by modyfying it at the same time
+
+
+
+Vector interview questions
+
+Basic
+
+What is a Vector? A legacy, synchronized, growable array class in java.util.
+Vector vs ArrayList? Vector is thread-safe and slower; ArrayList is not thread-safe and faster. Vector doubles its capacity when full; ArrayList grows by about 50%.
+Is Vector thread-safe? How? Yes. Its methods are synchronized, so only one thread can run them at a time.
+What is the default capacity of a Vector? 10.
+How does a Vector grow? It doubles its size by default. You can set a custom increment with new Vector<>(initialCapacity, capacityIncrement).
+Can Vector store duplicates and null? Yes to both.
+Why is Vector called a legacy class? It existed before the Collections Framework (Java 1.0) and was later retrofitted to implement List.
+
+Intermediate
+
+Is Vector fully safe in multithreading? Individual methods are safe, but compound actions are not. For example, "check if empty, then remove" can break between two calls, so you still need external synchronization.
+Why is Vector slower than ArrayList? Every method acquires a lock, even with a single thread.
+What is the difference between size() and capacity()? size() is the number of elements stored; capacity() is the number of elements it can hold before it resizes.
+What is fail-fast vs fail-safe? Which is Vector's iterator? Iterator is fail-fast (throws ConcurrentModificationException if the vector is modified during iteration). Enumeration is not fail-fast.
+What is Enumeration, and how is it different from Iterator? Enumeration is the legacy way to traverse and has no remove(). Iterator is newer and supports remove().
+What are modern alternatives to Vector? ArrayList with Collections.synchronizedList(), or CopyOnWriteArrayList.
+Which class extends Vector? Stack.
+LeetCode problems related to Stack
+
+Easy
+
+No.	Problem
+20	Valid Parentheses
+155	Min Stack
+232	Implement Queue using Stacks
+225	Implement Stack using Queues
+682	Baseball Game
+844	Backspace String Compare
+496	Next Greater Element I
+1047	Remove All Adjacent Duplicates In String
+
+Medium
+
+No.	Problem
+150	Evaluate Reverse Polish Notation
+739	Daily Temperatures
+22	Generate Parentheses
+71	Simplify Path
+503	Next Greater Element II
+394	Decode String
+853	Car Fleet
+227	Basic Calculator II
+456	132 Pattern
+901	Online Stock Span
+
+Hard
+
+No.	Problem
+84	Largest Rectangle in Histogram
+224	Basic Calculator
+42	Trapping Rain Water
+85	Maximal Rectangle
