@@ -84,6 +84,17 @@ table.putAll(mm);
 
 
 
+   //Iterating Over a map:
+
+   for(Map.Entry<Integer , String> entry :mm.entrySet()){
+System.out.println("key\t"+entry.getKey()+"\tvalues\t"+entry.getValue());
+   }
+
+      
+
+
+
+
 
 
 
