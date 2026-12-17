@@ -1,0 +1,294 @@
+Time complexity is a way to measure how the running time of an algorithm grows as the input size increases.
+
+In simple words:
+
+Suppose you write a Java program to search for a number in an array.
+
+Array contains 10 elements.
+Array contains 100 elements.
+Array contains 1,000 elements.
+Array contains 1,000,000 elements.
+
+Question: How does the amount of work increase when the input becomes larger?
+
+That's what time complexity helps us understand.
+
+Important point
+
+Time complexity does not directly measure time in seconds or milliseconds.
+
+Instead, it describes how the number of operations grows with the input size.
+
+2. Why Do We Need Time Complexity?
+
+Imagine you have two algorithms to search for an element.
+
+Algorithm A:
+
+Checks every element one by one.
+For 1,000 elements, it might perform 1,000 comparisons.
+
+Algorithm B:
+
+Uses binary search on a sorted array.
+For 1,000 elements, it needs at most about 10 comparisons.
+
+Both algorithms can solve the same problem, but Algorithm B scales much better.
+
+We use time complexity to:
+
+Compare different algorithms.
+Understand how efficiently an algorithm scales.
+Predict performance on large inputs.
+Identify inefficient code.
+Choose better algorithms for DSA problems.
+3. What Is Big O Notation?
+
+We generally express time complexity using Big O notation.
+
+Common complexities:
+
+Complexity	Name
+O(1)	Constant
+O(log n)	Logarithmic
+O(n)	Linear
+O(n log n)	Linearithmic
+O(n²)	Quadratic
+O(2ⁿ)	Exponential
+O(n!)	Factorial
+
+Here, n represents the input size.
+
+Let's understand the most important ones.
+
+4. O(1): Constant Time
+int[] arr = {10, 20, 30, 40, 50};
+ 
+System.out.println(arr[2]);
+
+Regardless of whether the array contains 5 elements or 5 million elements, accessing an element by its index requires a constant amount of work.
+
+Therefore:
+
+Time Complexity = O(1)
+
+5. O(n): Linear Time
+int[] arr = {10, 20, 30, 40, 50};
+ 
+for (int i = 0; i < arr.length; i++) {
+    System.out.println(arr[i]);
+}
+
+Let's calculate the number of iterations.
+
+If:
+
+n = 5, loop executes 5 times.
+n = 10, loop executes 10 times.
+n = 100, loop executes 100 times.
+
+Notice something?
+
+The number of iterations increases directly with the input size.
+
+Therefore:
+
+Time Complexity = O(n)
+
+6. O(n²): Quadratic Time
+
+Consider nested loops.
+
+int n = 5;
+ 
+for (int i = 0; i < n; i++) {
+ 
+    for (int j = 0; j < n; j++) {
+        System.out.println(i + " " + j);
+    }
+ 
+}
+
+Let's analyze:
+
+Outer loop runs n times.
+
+For every outer-loop iteration, the inner loop also runs n times.
+
+Therefore:
+
+Total iterations = n × n = n²
+
+For example:
+
+Input (n)	Total iterations
+5	25
+10	100
+100	10,000
+1,000	1,000,000
+
+Time Complexity = O(n²)
+
+Notice that when the input increases 10 times, the operations increase 100 times.
+
+7. O(log n): Logarithmic Time
+
+Consider this Java code:
+
+int n = 16;
+ 
+while (n > 1) {
+    n = n / 2;
+}
+
+Let's trace the execution.
+
+Initially:
+
+n = 16
+
+Each iteration halves the value:
+
+16 → 8
+8 → 4
+4 → 2
+2 → 1
+
+Total = 4 iterations.
+
+Now imagine:
+
+n = 8 → 3 iterations
+n = 16 → 4 iterations
+n = 32 → 5 iterations
+n = 64 → 6 iterations
+
+The input doubles, but the number of iterations increases by only one.
+
+Therefore:
+
+Time Complexity = O(log n)
+
+This pattern is used in binary search.
+
+8. How Do We Calculate Time Complexity?
+
+This is the most important part.
+
+Rule 1: Ignore Constants
+for (int i = 0; i < n; i++) {
+    System.out.println(i);
+}
+ 
+for (int i = 0; i < n; i++) {
+    System.out.println(i);
+}
+
+First loop = n operations.
+
+Second loop = n operations.
+
+Total:
+
+n + n = 2n
+
+We ignore the constant multiplier 2.
+
+Time Complexity = O(n)
+
+Rule 2: Keep the Dominant Term
+for (int i = 0; i < n; i++) {
+    System.out.println(i);
+}
+ 
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        System.out.println(i + j);
+    }
+}
+
+First loop = n
+
+Nested loops = n²
+
+Total:
+
+n + n²
+
+For large values of n, n² grows much faster.
+
+Therefore, we keep the dominant term.
+
+Time Complexity = O(n²)
+
+Rule 3: Nested Loops Usually Multiply
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        System.out.println(i);
+    }
+}
+
+n × n = n²
+
+O(n²)
+
+But remember, not every nested loop is automatically O(n²). It depends on how often the loops execute.
+
+Rule 4: Consecutive Loops Add
+for (int i = 0; i < n; i++) {
+    System.out.println(i);
+}
+ 
+for (int j = 0; j < n; j++) {
+    System.out.println(j);
+}
+
+n + n = 2n
+
+O(n)
+
+9. Best, Average and Worst Case
+
+Consider searching for the number 50.
+
+int[] arr = {10, 20, 30, 40, 50};
+ 
+
+Best Case:
+
+The element is at the first position.
+
+Only 1 comparison.
+
+O(1)
+
+Worst Case:
+
+The element is at the last position or is absent.
+
+Up to n comparisons.
+
+O(n)
+
+Average Case:
+
+For a successful search with elements equally likely to be at any position, approximately n/2 comparisons.
+
+O(n)
+
+These distinguish different possible running times for the same algorithm.
+
+10. Let's Test Your Understanding
+
+Consider this Java code:
+
+int n = 10;
+ 
+for (int i = 0; i < n; i++) {
+ 
+    for (int j = 0; j < 5; j++) {
+ 
+        System.out.println(i + j);
+ 
+    }
+}
